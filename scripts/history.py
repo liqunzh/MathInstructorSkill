@@ -15,12 +15,15 @@ class LessonHead(HTMLParser):
     def __init__(self):
         super().__init__()
         self.meta = {}
+        self.lang = ""
         self.title = ""
         self.in_title = False
         self.done = False
 
     def handle_starttag(self, tag, attrs):
-        if tag == "title":
+        if tag == "html":
+            self.lang = dict(attrs).get("lang") or ""
+        elif tag == "title":
             self.in_title = True
         elif tag == "meta":
             attrs = dict(attrs)
@@ -68,21 +71,26 @@ def read_record(path, lessons):
     kind = head.meta.get("lesson-type") or category
     summary = head.meta.get("description") or head.title.strip() or path.stem
     href = quote(path.relative_to(lessons.parent).as_posix())
-    return day, clock, kind, summary, href
+    return day, clock, kind, summary, href, head.lang, head.meta.get("lesson-history-title")
 
 
-def render(lessons):
+def render(lessons, language_href=None):
     records = [read_record(path, lessons)
                for pattern in ("*.html", "*/*/lesson.html")
                for path in lessons.glob(pattern) if path.is_file()]
     records.sort(key=lambda row: (row[0], row[1], row[4]), reverse=True)
-    page = ['''<!doctype html>
-<html lang="zh-CN">
+    language = next(((lang, title) for _, _, _, _, href, lang, title in records
+                     if lang and title and (language_href is None or href == language_href)), None)
+    if language_href is not None and language is None:
+        raise ValueError("Expected an archived lesson with html lang and lesson-history-title.")
+    lang, title = language or ("zh-CN", "数学讲解记录")
+    missing_time = "时间未记录" if not language else "—"
+    page = [f'''<!doctype html>
+<html lang="{escape(lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>数学讲解记录</title>
-  <style>
+  <title>{escape(title)}</title>''', '''  <style>
     body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #213530;
            font: 1rem/1.7 system-ui, "Microsoft YaHei", sans-serif; }
     h1 { font-size: 1.7rem; }
@@ -94,15 +102,15 @@ def render(lessons):
     a { color: #175f48; overflow-wrap: anywhere; }
   </style>
 </head>
-<body><main>
-  <h1>数学讲解记录</h1>''']
+<body><main>''', f'  <h1>{escape(title)}</h1>']
     if not records:
         page.append("  <p>还没有讲解记录。</p>")
     for day, group in groupby(records, key=lambda row: row[0]):
         page.append(f"  <section><h2>{day}</h2><ul>")
-        for _, clock, kind, summary, href in group:
+        for _, clock, kind, summary, href, entry_lang, _ in group:
             stamp = f"{day}T{clock}" if clock else str(day)
-            page.append(f'    <li><time datetime="{stamp}">{clock or "时间未记录"}</time>'
+            row_lang = f' lang="{escape(entry_lang)}"' if entry_lang and entry_lang != lang else ""
+            page.append(f'    <li{row_lang}><time datetime="{stamp}">{clock or missing_time}</time>'
                         f'<span class="kind">{escape(kind)}</span>'
                         f'<a href="{href}">{escape(summary)}</a></li>')
         page.append("  </ul></section>")
@@ -110,14 +118,16 @@ def render(lessons):
     return "\n".join(page).encode("utf-8")
 
 
-def rebuild(workspace):
+def rebuild(workspace, language_from=None):
     lessons = workspace / "lessons"
     lessons.mkdir(exist_ok=True)
     target = workspace / "instruction-history.html"
-    while True:
-        content = render(lessons)
-        if target.exists() and target.read_bytes() == content:
-            return target
+    language_href = None
+    if language_from is not None:
+        relative = (workspace / language_from).resolve().relative_to(workspace.resolve())
+        language_href = quote(relative.as_posix())
+    content = render(lessons, language_href)
+    while not target.exists() or target.read_bytes() != content:
         stream = NamedTemporaryFile(dir=workspace, delete=False)
         temporary = Path(stream.name)
         try:
@@ -135,9 +145,20 @@ def rebuild(workspace):
         finally:
             temporary.unlink(missing_ok=True)
         # Re-scan after publication in case another lesson arrived during this build.
+        latest = render(lessons, language_href)
+        if latest == content:
+            break
+        content = latest
+    return target
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workspace", type=Path, nargs="?", default=Path.cwd())
-    print(rebuild(parser.parse_args().workspace.resolve()))
+    parser.add_argument("--language-from", type=Path,
+                        help="Use the language and history title from this lesson (path relative to the workspace or absolute).")
+    args = parser.parse_args()
+    try:
+        print(rebuild(args.workspace.resolve(), args.language_from))
+    except ValueError as error:
+        parser.error(str(error))
