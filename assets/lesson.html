@@ -25,7 +25,8 @@
     figcaption { margin: .3em 0; text-align: center; }
     .formula { padding: .5em .25em; overflow-x: auto; }
     math { font-size: 1.15em; }
-    .answer { border-left: .22rem solid #397254; padding-left: .85rem; }
+    .answer { margin: 1rem 0; padding: .9rem 1.2rem; background: #edf6ef; border-left: .32rem solid #397254; }
+    .answer h2 { margin: 0 0 .45rem; padding: 0; border: 0; color: #24523a; }
     @media (max-width: 36rem) { main { margin: 0 auto; } }
     @media print {
       html { background: white; }
@@ -41,6 +42,11 @@
     <p class="subject">初中数学 · 二次函数的应用</p>
     <h1>底面周长一定，怎样使体积最大？</h1>
   </header>
+  <section class="answer">
+    <h2>标准答案</h2>
+    <p>（1）<strong><i>V</i> = 2<i>x</i>(6 − <i>x</i>)</strong>（cm³），其中 <strong>0 &lt; <i>x</i> &lt; 6</strong>。</p>
+    <p>（2）底面两条相邻边都长 <strong>3 cm</strong> 时，体积最大，为 <strong>18 cm³</strong>。</p>
+  </section>
   <section>
     <h2>原题</h2>
     <p>一个长方体盒子的底面周长是 12 cm，高是 2 cm。设底面的一条边长为 <i>x</i> cm。</p>
@@ -120,11 +126,7 @@
     </figure>
   </section>
   <section>
-    <h2>答案与检验</h2>
-    <div class="answer">
-      <p>（1）<i>V</i> = 2<i>x</i>(6 − <i>x</i>)，其中 0 &lt; <i>x</i> &lt; 6。</p>
-      <p>（2）底面两条相邻边都长 <strong>3 cm</strong> 时，体积最大，为 <strong>18 cm³</strong>。</p>
-    </div>
+    <h2>检验</h2>
     <p>代回原题：底面周长为 2 × (3 + 3) = 12 cm，体积为 3 × 3 × 2 = 18 cm³。若把一条边改成 2 cm，另一条就要变成 4 cm，体积降到 16 cm³，与图像相符。</p>
   </section>
 </main>
