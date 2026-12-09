@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>底面周长一定，怎样使体积最大？ · 数学讲义</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { color: #213530; background: #eff3ef; }
+    body { margin: 0; font: 1rem/1.8 system-ui, "Microsoft YaHei", sans-serif; }
+    main { max-width: 48rem; margin: 2rem auto; padding: clamp(1rem, 5vw, 3.5rem); background: white; }
+    h1, h2, h3 { line-height: 1.4; }
+    h1 { margin: .25em 0 .8em; font: bold clamp(1.7rem, 4vw, 2.4rem)/1.4 "Songti SC", SimSun, serif; }
+    h2 { margin: 1.6em 0 .5em; padding-top: .7em; border-top: 1px solid #ccd7d2; font-size: 1.3rem; }
+    h3 { margin: 1.3em 0 .3em; font-size: 1.1rem; }
+    p { margin: .45em 0; }
+    .subject, figcaption { color: #445e54; font-size: .9rem; }
+    figure { margin: 1em 0; }
+    figure img { display: block; max-width: 100%; height: auto; margin: auto; }
+    svg { display: block; width: 100%; max-width: 25rem; height: auto; margin: auto; }
+    svg text { fill: #233d33; font: 14px system-ui, sans-serif; }
+    .edge, .hidden, .guide, .axis { fill: none; stroke: #335e4e; stroke-width: 2; stroke-linejoin: round; }
+    .hidden, .guide { stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .guide { stroke: #667b71; }
+    figcaption { margin: .3em 0; text-align: center; }
+    .formula { padding: .5em .25em; overflow-x: auto; }
+    math { font-size: 1.15em; }
+    .answer { border-left: .22rem solid #397254; padding-left: .85rem; }
+    @media (max-width: 36rem) { main { margin: 0 auto; } }
+    @media print {
+      html { background: white; }
+      main { margin: 0; padding: 0; max-width: none; }
+      figure, .formula, .answer { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="subject">初中数学 · 二次函数的应用</p>
+    <h1>底面周长一定，怎样使体积最大？</h1>
+  </header>
+  <section>
+    <h2>原题</h2>
+    <p>一个长方体盒子的底面周长是 12 cm，高是 2 cm。设底面的一条边长为 <i>x</i> cm。</p>
+    <p>（1）写出体积 <i>V</i> 随 <i>x</i> 变化的函数关系式，并说明 <i>x</i> 的取值范围。<br>
+       （2）底面的两条相邻边各是多少时，盒子的体积最大？最大体积是多少？</p>
+  </section>
+  <section>
+    <h2>思路与步骤</h2>
+    <p>周长把底面的两条相邻边联系起来。只要用 <i>x</i> 表示出另一条边，体积就只跟一个未知数有关。</p>
+    <h3>先看底面的一长一宽</h3>
+    <p>沿矩形走一圈，每种边都走了两次。所以一长一宽的和是
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>12</mn><mn>2</mn></mfrac><mo>=</mo><mn>6</mn></math>（cm）。一条边是 <i>x</i> cm，另一条就是 (6 − <i>x</i>) cm。</p>
+    <figure>
+      <svg viewBox="0 0 320 124" role="img" aria-labelledby="base-title">
+        <title id="base-title">矩形底面的两条相邻边分别为 x 厘米和六减 x 厘米</title>
+        <polygon points="46,14 213,14 213,87 46,87" fill="#e4f0e8" stroke="#335e4e" stroke-width="2"/>
+        <path class="edge" d="M46 74h13v13"/>
+        <text x="130" y="110" text-anchor="middle">x cm</text>
+        <text x="222" y="56">(6 − x) cm</text>
+      </svg>
+      <figcaption>底面俯视图。两条相邻边的长度之和为 6 cm。</figcaption>
+    </figure>
+    <p>两条边都要有正的长度，所以 <i>x</i> &gt; 0，且 6 − <i>x</i> &gt; 0。合在一起就是 0 &lt; <i>x</i> &lt; 6。</p>
+    <h3>用底面积乘高，得到体积</h3>
+    <figure>
+      <svg viewBox="0 0 310 154" role="img" aria-labelledby="box-title">
+        <title id="box-title">高为二厘米的长方体。背面被遮挡的三条棱以虚线画出</title>
+        <g stroke="#335e4e" stroke-width="2" stroke-linejoin="round">
+          <polygon points="50,61 91,27 246,27 205,61" fill="#e4f0e8"/>
+          <polygon points="205,61 246,27 246,89 205,123" fill="#c8dfcf"/>
+          <polygon points="50,61 205,61 205,123 50,123" fill="#f1f7f3"/>
+        </g>
+        <path class="hidden" d="M91 27V89H246 M91 89L50 123"/>
+        <text x="256" y="63">2 cm</text>
+        <text x="127" y="145" text-anchor="middle">x cm</text>
+      </svg>
+      <figcaption>盒子示意图。阴影帮助辨认各面，虚线表示遮挡的棱。</figcaption>
+    </figure>
+    <p>底面积是 <i>x</i>(6 − <i>x</i>) 平方厘米，高始终是 2 cm。体积（单位 cm³）为</p>
+    <div class="formula">
+      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+        <mi>V</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>(</mo><mn>6</mn><mo>−</mo><mi>x</mi><mo>)</mo>
+        <mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>12</mn><mi>x</mi>
+      </math>
+    </div>
+    <h3>找到图像的最高点</h3>
+    <p>从 −2<i>x</i>² + 12<i>x</i> 中提出 −2，得到 −2(<i>x</i>² − 6<i>x</i>)。因为 (<i>x</i> − 3)² 展开后比 <i>x</i>² − 6<i>x</i> 多了 9，所以括号里可以写成 (<i>x</i> − 3)² − 9。乘回 −2，得到</p>
+    <div class="formula">
+      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+        <mi>V</mi><mo>=</mo><mn>18</mn><mo>−</mo><mn>2</mn><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup>
+      </math>
+    </div>
+    <p>平方数最小是 0。取 <i>x</i> = 3 时，18 恰好减去 0；取其他允许的值时，18 都要减去一个正数。</p>
+    <figure>
+      <svg viewBox="0 0 360 208" role="img" aria-labelledby="graph-title">
+        <title id="graph-title">横轴为边长 x，纵轴为体积 V。抛物线的最高点是 (3,18)，在 x 等于 0 和 6 处为空心端点</title>
+        <path class="axis" d="M42 162H327 M321 158L327 162L321 166 M50 170V12 M46 18L50 12L54 18"/>
+        <path class="guide" d="M50 36H176V162"/>
+        <path class="axis" d="M46 120H50 M46 78H50 M46 36H50 M176 162V167 M302 162V167"/>
+        <path d="M50 162Q176 -90 302 162" fill="none" stroke="#19714b" stroke-width="3"/>
+        <g stroke="#19714b" stroke-width="2">
+          <circle cx="50" cy="162" r="3.8" fill="white"/>
+          <circle cx="302" cy="162" r="3.8" fill="white"/>
+          <circle cx="176" cy="36" r="4" fill="#19714b"/>
+        </g>
+        <text x="60" y="18">V (cm³)</text>
+        <text x="327" y="148" text-anchor="middle">x (cm)</text>
+        <g text-anchor="end">
+          <text x="39" y="124">6</text><text x="39" y="82">12</text><text x="39" y="40">18</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="49" y="183">0</text><text x="176" y="183">3</text><text x="300" y="183">6</text>
+        </g>
+        <text x="185" y="30">(3, 18)</text>
+      </svg>
+      <figcaption>最高点对应最大体积。两个空心端点表示边长不能取 0 cm 或 6 cm。</figcaption>
+    </figure>
+  </section>
+  <section>
+    <h2>答案与检验</h2>
+    <div class="answer">
+      <p>（1）<i>V</i> = 2<i>x</i>(6 − <i>x</i>)，其中 0 &lt; <i>x</i> &lt; 6。</p>
+      <p>（2）底面两条相邻边都长 <strong>3 cm</strong> 时，体积最大，为 <strong>18 cm³</strong>。</p>
+    </div>
+    <p>代回原题：底面周长为 2 × (3 + 3) = 12 cm，体积为 3 × 3 × 2 = 18 cm³。若把一条边改成 2 cm，另一条就要变成 4 cm，体积降到 16 cm³，与图像相符。</p>
+  </section>
+</main>
+</body>
+</html>
