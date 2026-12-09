@@ -1,8 +1,10 @@
 # 数学讲题教师 · Math Instructor
 
+[查看或编辑 SKILL.md](SKILL.md) · [下载 ZIP 安装包](math-instructor.zip?raw=true)
+
 把数学题打出来，或上传一道题的照片，再告诉助手学生读几年级。数学讲题教师会用适合这个年级的方法讲清楚题意、每一步怎么算、答案怎么检验，并将题目和讲义保存在可持久写入的工作区中，方便之后直接打开本地 HTML。
 
-想先看看讲义样式？打开随包样张即可预览。同一道题里有矩形底面图、标出遮挡棱的长方体，以及标出最大值的函数图。[示例讲义 · 底面周长一定，怎样使体积最大？](.github/skills/math-instructor/assets/lesson.html)
+想先看看讲义样式？打开随包样张即可预览。同一道题里有矩形底面图、标出遮挡棱的长方体，以及标出最大值的函数图。[示例讲义 · 底面周长一定，怎样使体积最大？](assets/lesson.html)
 
 ## 安装
 
@@ -76,4 +78,20 @@ OpenAI 列出的适用工作空间包括 Business、Enterprise、Healthcare 和 
 
 归档时助手会更新历史页。要手动重建，可在归档根目录用 Python 3.8 或更新版本运行 `python "<Skill目录>/scripts/history.py" .`。没有 Python 时，助手也可以用工作区的文件工具生成历史页。
 
-要调整讲题方法，可编辑 [SKILL.md](.github/skills/math-instructor/SKILL.md)；要调整讲义排版，可编辑 [HTML 样张](.github/skills/math-instructor/assets/lesson.html)。更新上传版时，将修改后的整个 `math-instructor` 文件夹重新压缩成 ZIP 并导入。
+## Fork 后修改
+
+在 GitHub 点击 **Fork** 创建自己的副本。在副本首页打开 `SKILL.md`，点击铅笔图标即可修改讲题指令。源码按用途放在仓库根目录：
+
+- [SKILL.md](SKILL.md) 定义怎样读题、选择讲法、画图和归档。
+- [assets/lesson.html](assets/lesson.html) 是 HTML 讲义样张，可以修改版式或绘图示例。
+- [scripts/history.py](scripts/history.py) 生成按日期分组的讲解记录页。
+
+要把修改提供给安装者，在本地克隆自己的 Fork，将改动加入 Git 暂存区后运行以下命令。打包脚本从同一份暂存源码生成 `math-instructor.zip` 和 Copilot 使用的 `.github/skills/math-instructor/` 副本。
+
+```sh
+git add -A -- SKILL.md assets scripts
+python tools/package_skill.py
+git add -A -- math-instructor.zip .github/skills/math-instructor
+```
+
+提交并推送这些改动后，其他人就可以从你的 Fork 下载更新后的安装包。
