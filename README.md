@@ -28,8 +28,8 @@ OpenAI 列出的适用工作空间包括 Business、Enterprise、Healthcare 和 
 
 ### GitHub Copilot（VS Code）
 
-1. 用 VS Code 打开本项目的根目录。本项目已把技能放在 Copilot 识别的工作区路径，直接使用即可。
-2. 如果要在自己的作业文件夹使用，把 ZIP 解压，将整个 `math-instructor` 文件夹复制到该工作区的 `.github/skills/` 下。最终路径应是 `.github/skills/math-instructor/SKILL.md`，旁边保留 `assets/` 和 `scripts/`。
+1. 用 VS Code 打开想要存放讲义的工作区，在工作区根目录创建 `.github/skills/`（如已存在则直接使用）。
+2. 解压 `math-instructor.zip`，将整个 `math-instructor` 文件夹复制到该目录。安装后应能看到 `.github/skills/math-instructor/SKILL.md`，旁边有 `assets/` 和 `scripts/`。
 3. 打开 Copilot Chat，选择 **Agent**，新开对话并输入 `/math-instructor` 后接题目，或直接说“用 math-instructor 讲这道题并归档”。生成的讲义可从工作区的 `lessons/` 分类目录打开，历史索引位于归档根目录。
 
 [GitHub Copilot 的 Agent Skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) · [VS Code 中的安装与调用](https://code.visualstudio.com/docs/agent-customization/agent-skills)
@@ -86,12 +86,12 @@ OpenAI 列出的适用工作空间包括 Business、Enterprise、Healthcare 和 
 - [assets/lesson.html](assets/lesson.html) 是 HTML 讲义样张，可以修改版式或绘图示例。
 - [scripts/history.py](scripts/history.py) 生成按日期分组的讲解记录页。
 
-要把修改提供给安装者，在本地克隆自己的 Fork，将改动加入 Git 暂存区后运行以下命令。打包脚本从同一份暂存源码生成 `math-instructor.zip` 和 Copilot 使用的 `.github/skills/math-instructor/` 副本。
+要把修改提供给安装者，在本地克隆自己的 Fork，运行以下命令，将源码加入 Git 暂存区并生成 `math-instructor.zip`。
 
 ```sh
 git add -A -- SKILL.md assets scripts
 python tools/package_skill.py
-git add -A -- math-instructor.zip .github/skills/math-instructor
+git add -- math-instructor.zip
 ```
 
 提交并推送这些改动后，其他人就可以从你的 Fork 下载更新后的安装包。
